@@ -1,0 +1,39 @@
+
+# Analyse de Sécurité 
+
+## Présentation du Groupe L2-1
+
+|Prénom - Nom       |Pseudo     |
+|-------------------|-----------|
+|Hugo Neut          |hneut202216|
+|Weili Zheng        |0ropo      |
+|Sébastien Vleminckx|Sebiche09  |
+
+## Shéma Réseaux
+
+
+<img width="605" alt="shema réseaux admin" src="https://github.com/hneut202216/superMax/assets/147071100/c9352f71-b458-4399-897e-365cd1d8d769">
+
+
+
+## Identification des biens
+
+### VPS 
+
+Lors du Cours d'administration système et réseaux , nous avons reçu un VPS par étudiant.
+Un VPS est un serveur privé virtuel , il permet d'hébergé différents service tel qu'un site web.
+Le VPS utilisé proviens du fournisseur OVH.
+Lors du déploiement des différents service nous utilisons un outils qui s'appel Docker. Il va permettre de conteneuriser les différents service.
+* Propriétaire du VPS utilisé : Weili Zheng
+* Adresse IP : 54.37.15.208
+* Hostname du VPS : vps-a95e6d63
+
+
+### Serveur DNS
+
+Un serveur DNS aussi sous le nom de serveur nom de domaine est un serveur permettant l'utilisation de redirection des nom de domaine vers un IP ou un dossiers, fichiers se situant dans un système. Notre DNS permet de gérer le nom de domaine l2-1.ephec-ti.be , ce DNS est a son tour géré par le DNS supérieur dont le nom de domaine est ephec-ti.be.
+Le serveur DNS est utiliser avec un Docker qui est ouvert sur le port 53 avec UDP/TCP (port du DNS par default). De plus il posséde aussi le port 853 qui est le port sécurisé de DNS ,pour le sécurisé il faut l'encapsulée avec TLS. le TLS est possible grâce a un certificat qui est géré pour notre DNS par Certbot.
+
+L'utilisation de Docker ici est important , il va permettre conteneuriser notre serveur DNS . De plus il va recevoir les donnée depuis le VPS ce qu'il va permettre de pour sélectionner les différentes fichiers que nous voulons utiliser. Par exemple notre certificat proviens de notre VPS et est envoyer sur le docker a l'emplacement /etc/letsencrypt. 
+
+
