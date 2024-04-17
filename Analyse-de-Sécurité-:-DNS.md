@@ -16,6 +16,7 @@
 
 
 
+
 ## Identification des biens
 
 ### VPS 
@@ -36,4 +37,10 @@ Le serveur DNS est utiliser avec un Docker qui est ouvert sur le port 53 avec UD
 
 L'utilisation de Docker ici est important , il va permettre conteneuriser notre serveur DNS . De plus il va recevoir les donnée depuis le VPS ce qu'il va permettre de pour sélectionner les différentes fichiers que nous voulons utiliser. Par exemple notre certificat proviens de notre VPS et est envoyer sur le docker a l'emplacement /etc/letsencrypt. 
 
+## Vulnérabilités et menaces
 
+| Menace                           | Probabilité | Impact | Estimation du risque | Contre-mesure                                           |
+|----------------------------------|-------------|--------|----------------------|---------------------------------------------------------|  
+|DDOS (dénis de service)           |Haute        |Elevé   |Elevé                 |Répartition des charges , Reverse Proxy                  |
+|DNS Spoofing                      |Moyen        |Moyen   |Moyen                 |DNSEC                                                    |
+|DNS Tunneling                     |Moyen        |Faible  |Moyen                 |DNSSEC                                                   |
