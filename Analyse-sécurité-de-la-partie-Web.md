@@ -1,6 +1,6 @@
 # Analyse sécurité du serveur Web
 
-## Explications:
+## Identification du bien 
 
 Nous avons lancé un serveur Web sur base du logiciel Nginx. Celui ci agit comme un serveur web ainsi que reverse proxy. On lui a lié une base de données MySQL. 
 
