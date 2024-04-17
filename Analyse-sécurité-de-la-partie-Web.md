@@ -4,12 +4,65 @@
 
 Nous avons lancé un serveur Web sur base du logiciel Nginx. Celui ci agit comme un serveur web ainsi que reverse proxy. On lui a lié une base de données MySQL. 
 
-On utilise des conteneurs docker pour les lancer. Le serveur web tourne sur le port 80 et 443 tandis que la base de données tourne sur le port 3306.
+On utilise des conteneurs docker pour les lancer. Le serveur web tourne sur le port 80 et 443 tandis que la base de données tourne sur le port 3306, cependant les requêtes HTTP sont redirigés vers le port 443.
+
+## Vulnérabilités et menaces
 
 | Menace                           | Probabilité | Impact | Estimation du risque | Contre-mesure                                           |
 |----------------------------------|-------------|--------|----------------------|---------------------------------------------------------|                                   
 | Faille cryptographique           | Haute       | Moyen  | Elevé                | Mise à jour et sécurisation avec HTTPS                  |
 | Mauvais contrôle d'accès         | Moyenne     | Fort   | Elevé                | Filtrage d'accès et isolation des services              |
-| Cross site scripting (XSS)       | Faible      | Moyen  | Faible               | Mise à jour, surveillance et pare-feu adéquat           |
-| Mauvaises configuration de sécurité     | Haute       | Fort   | Elevé                | Patch de sécurité, pare-feu, désactivation de service   non utilisé|
-| SQL injection                    | Faible      | Moyen  | Faible               | Principe du privilège moindre, restreindre les inputs   |
+| Cross site scripting (XSS)       | Faible      | Faible  | Faible              | Mise à jour, surveillance et pare-feu adéquat           |
+| SQL injection                    | Faible      | Elevé  | Moyen                | Principe du privilège moindre, restreindre les inputs   |
+| Server Side Request Forgery      | Faible      | Elevé  | Moyen                | Mettre ne place une DMZ, firewall                       |
+
+## Explications détaillées:
+
+### Faille cryptographique
+
+Selon l'OWASP, cette menace est responsable de l'exposition/la fuite de données sensibles à des personnes mal intentionnées. Elle compromet l'intégralité et l'authenticité des données si on suit le schéma CIA. 
+
+Les vulnérabilités possibles sont dus à : 
+* Mettre à jour régulièrement les protocoles d'encryption(chiffrement) tel que TLS
+* Vérifier la présence du chiffrement bout en bout
+* L'usage des clés cryptographiques faibles ou générées par défaut
+* L'utilisation de fonctions de hashage dépassée tel que MD1 ou SHA1
+
+
+
+
+Pour parer cette éventualité il est important de : 
+* L'utilisation de protocoles d'encryption obsolètes
+*
+
+
+### Mauvais contrôle d'accès : 
+Selon l'OWASP le mauvais contrôle d'accès ou Broken Access Control permet à un attaquant d'avoir accès à des fonctionnalités sans en avoir les privilèges. Cette menace laisse une opportunité pour les attaquants d'escalader les privilèges du serveur.
+
+Les vulnérabilités possibles sont dus à : 
+* Au non respect du principe de privilèges moindres pour un utilisateur
+* La modification de l'URL permet de bypass certaines restrictions
+* La Manipulation des metadatas, comme la falsification d'un JSON Web Token (JWT), ou un cookie ou un champ caché manipulé pour élever les privilèges ou abuser de l'invalidation du JWT. (Selon l'OWASP)
+* Mauvaises configurations CORS qui permet d'accéder à l'API même si les sources ne sont pas vérifiées.
+
+### Cross Site Scripting (XSS)
+
+Le Cross-Site Scripting (XSS) est une vulnérabilité de sécurité qui permet à un attaquant d'exécuter des scripts du côté client. Selon l'OWASP, les attaquants exploitent souvent les XSS pour voler des informations sensibles, comme les cookies de session, ou pour effectuer des actions malveillantes au nom de l'utilisateur, comme le vol de sessions ou la redirection vers des sites malveillants.
+
+
+Les vulnérabilités possibles sont dus à : 
+* Manque de vérification des inputs de l'utilisateur
+
+
+### SQL injection
+
+Selon l'OWASP l'injection SQL consiste à insérer ou "injecter" du code SQL malveillant dans une entrée utilisateur non filtrée. L'injection SQL peut permettre à un attaquant de manipuler la base de données, d'accéder à des données sensibles, de modifier ou de supprimer des données, ou même d'exécuter des commandes système sur le serveur. Cette vulnérabilité est l'une des plus dangereuses, car elle peut entraîner des compromissions complètes de la sécurité des applications et des bases de données.
+
+Les vulnérabilités possibles sont dus à : 
+
+* Les données fournies par l'utilisateur ne sont pas validées, filtrées ou désinfectées par l'application.
+* Des requêtes dynamiques ou des appels non paramétrés sans échappement conscient du contexte sont utilisés directement dans l'interpréteur.
+* Des données malveillantes sont utilisées dans les paramètres de recherche de l'objet de mappage relationnel (ORM) pour extraire des enregistrements sensibles supplémentaires.
+* Des données malveillantes sont utilisées directement ou concaténées. Le SQL ou la commande contient la structure et les données malveillantes dans des requêtes dynamiques, des commandes ou des procédures stockées.
+
+
