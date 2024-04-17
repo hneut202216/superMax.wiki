@@ -12,6 +12,6 @@ On utilise des conteneurs docker pour les lancer. Le serveur web tourne sur le p
 | Mauvais contrôle d'accès         | Moyenne     | Fort   | Elevé                | Filtrage d'accès et isolation des services              |
 | Cross site scripting (XSS)       | Faible      | Moyen  | Faible               | Mise à jour, surveillance et pare-feu adéquat           |
 | Mauvaises configuration de       | Haute       | Fort   | Elevé                | Patch de sécurité, pare-feu, désactivation de service   |
-| sécurité                         |             |        |                      | non utilisé                                             |
+| sécurité                                                                         non utilisé                                             |
 | SQL injection                    | Faible      | Moyen  | Faible               | Principe du privilège moindre, restreindre les inputs   |
 |----------------------------------|-------------|--------|----------------------|---------------------------------------------------------|
