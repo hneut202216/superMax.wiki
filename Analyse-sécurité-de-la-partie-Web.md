@@ -23,8 +23,8 @@ On utilise des conteneurs docker pour les lancer. Le serveur web tourne sur le p
 Selon l'OWASP, cette menace est responsable de l'exposition/la fuite de données sensibles à des personnes mal intentionnées. Elle compromet l'intégralité et l'authenticité des données si on suit le schéma CIA. 
 
 Les vulnérabilités possibles sont dus à : 
-* Mettre à jour régulièrement les protocoles d'encryption(chiffrement) tel que TLS
-* Vérifier la présence du chiffrement bout en bout
+* Un manque de mise à jour régulière des protocoles d'encryption(chiffrement) tel que TLS
+* Un manque de vérification la présence du chiffrement bout en bout
 * L'usage des clés cryptographiques faibles ou générées par défaut
 * L'utilisation de fonctions de hashage dépassée tel que MD1 ou SHA1
 
@@ -43,7 +43,7 @@ Les vulnérabilités possibles sont dus à :
 * Au non respect du principe de privilèges moindres pour un utilisateur
 * La modification de l'URL permet de bypass certaines restrictions
 * La Manipulation des metadatas, comme la falsification d'un JSON Web Token (JWT), ou un cookie ou un champ caché manipulé pour élever les privilèges ou abuser de l'invalidation du JWT. (Selon l'OWASP)
-* Mauvaises configurations CORS qui permet d'accéder à l'API même si les sources ne sont pas vérifiées.
+* De mauvaises configurations CORS qui permet d'accéder à l'API même si les sources ne sont pas vérifiées.
 
 ### Cross Site Scripting (XSS)
 
@@ -60,9 +60,16 @@ Selon l'OWASP l'injection SQL consiste à insérer ou "injecter" du code SQL mal
 
 Les vulnérabilités possibles sont dus à : 
 
-* Les données fournies par l'utilisateur ne sont pas validées, filtrées ou désinfectées par l'application.
-* Des requêtes dynamiques ou des appels non paramétrés sans échappement conscient du contexte sont utilisés directement dans l'interpréteur.
-* Des données malveillantes sont utilisées dans les paramètres de recherche de l'objet de mappage relationnel (ORM) pour extraire des enregistrements sensibles supplémentaires.
-* Des données malveillantes sont utilisées directement ou concaténées. Le SQL ou la commande contient la structure et les données malveillantes dans des requêtes dynamiques, des commandes ou des procédures stockées.
+* Les données fournies par l'utilisateur ne sont pas validées, filtrées ou refusées par l'application.
+* Des données malveillantes sont utilisées dans les paramètres de recherche de l'objet de mappage relationnel (ORM) pour extraire des enregistrements sensibles supplémentaires. (selon l'OWASP)
+* Des données malveillantes sont utilisées directement ou concaténées. Le SQL ou la commande contient la structure et les données malveillantes dans des requêtes dynamiques, des commandes ou des procédures stockées. (selon l'OWASP)
 
+### Server Side Request Forgery (SSRF)
+
+Server Side Request Forgery (SSRF) est une vulnérabilité qui permet à un attaquant de forcer le serveur à effectuer des requêtes HTTP vers des ressources arbitraires, souvent à l'insu de l'utilisateur. Les attaquants exploitent généralement SSRF pour contourner les restrictions de réseau, accéder à des ressources internes, ou effectuer des attaques en utilisant l'identité du serveur vulnérable.
+
+Les vulnérabilités possibles sont dus à : 
+* Récupération d'une ressource distante sans valider l'URL utilisateur (selon l'OWASP)
+
+## Choix et mise en œuvre des contre-mesures pour contrer les risques
 
