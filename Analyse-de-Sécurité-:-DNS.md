@@ -41,6 +41,48 @@ L'utilisation de Docker ici est important , il va permettre conteneuriser notre 
 
 | Menace                           | Probabilité | Impact | Estimation du risque | Contre-mesure                                           |
 |----------------------------------|-------------|--------|----------------------|---------------------------------------------------------|  
-|DDOS (dénis de service)           |Haute        |Elevé   |Elevé                 |Répartition des charges , Reverse Proxy                  |
+|DDOS (Dénis de service)           |Faible       |Faible  |Faible                |Répartition des charges , Reverse Proxy                  |
 |DNS Spoofing                      |Moyen        |Moyen   |Moyen                 |DNSEC                                                    |
+|Cache Poissoning                  |Moyen        |Moyen   |Moyen                 |DNSEC                                                    |
 |DNS Tunneling                     |Moyen        |Faible  |Moyen                 |DNSSEC                                                   |
+
+
+
+## Explication détaillé 
+
+
+### DDOS (Dénis de service)
+
+un ddos autrement dis un Dénis de service est une attaque dont le but va être de surcharger un service ou autre de requête pour le saturé (ou le rendre moins performant) donc le rendre inaccessible.
+
+Les vulnérabilités possibles sont dus à :
+
+*  Une mauvaise conception de l'architecture du système DNS
+*  Limite de traitement des requêtes 
+
+### DNS Spoofing 
+
+Une attaque de ce genre a pour but de falsifier les réponse DNS pour redirigé les utilisateurs vers autre sites que celui demander .
+
+Les vulnérabilités possibles sont dus à :
+
+* Aucune validation pour les réponse DNS
+
+### Cache Poisonning 
+
+La cache poissoning est une attaque qui consiste a altéré la cache du serveur DNS qui est utiliser pour faire des réponse rapides car cette requête est souvent recommander ou récemment demander. (similaire au DNS Spoofing)
+
+Les vulnérabilité possibles sont dus a : 
+* Aucune validation pour les réponse 
+* Aucune sécurisation de la cache DNS
+
+### DNS Tunneling 
+
+Une attaque DNS Tunneling a pour but de crée des message sur base du nom de domaine pour communiquer secrètement avec l'interne d'une entreprise ou activer des commandes  , etc...
+
+Les vulnérabilité possibles sont dus a : 
+* Aucun chiffrement des requête DNS
+* Aucune surveillance sur le DNS serveur
+* Aucune restriction / filtrage DNS 
+
+ 
