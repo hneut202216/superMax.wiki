@@ -12,11 +12,12 @@ On utilise des conteneurs docker pour les lancer. Le serveur web tourne sur le p
 |----------------------------------|-------------|--------|----------------------|---------------------------------------------------------|                                   
 | Faille cryptographique           | Haute       | Moyen  | Elevé                | Mise à jour et sécurisation avec HTTPS                  |
 | Mauvais contrôle d'accès         | Moyenne     | Fort   | Elevé                | Filtrage d'accès et isolation des services              |
-| Cross site scripting (XSS)       | Faible      | Faible  | Faible              | Mise à jour, surveillance et pare-feu adéquat           |
+| Cross site scripting (XSS)       | Faible      | Faible | Faible               | Mise à jour, surveillance et pare-feu adéquat           |
 | SQL injection                    | Faible      | Elevé  | Moyen                | Principe du privilège moindre, restreindre les inputs   |
-| Server Side Request Forgery      | Faible      | Elevé  | Moyen                | Mettre ne place une DMZ, firewall                       |
+| Server Side Request Forgery      | Faible      | Elevé  | Moyen                | Mettre en place une DMZ, firewall                       |
+| Insecure Direct Object Reference | Faible      | Moyen  | Moyen                | Firewall, sécurisation API                              |            
 
-## Explications détaillées:
+## Analyse des vulnérabilités et menaces:
 
 ### Faille cryptographique
 
@@ -29,14 +30,7 @@ Les vulnérabilités possibles sont dus à :
 * L'utilisation de fonctions de hashage dépassée tel que MD1 ou SHA1
 
 
-
-
-Pour parer cette éventualité il est important de : 
-* L'utilisation de protocoles d'encryption obsolètes
-*
-
-
-### Mauvais contrôle d'accès : 
+### Mauvais contrôle d'accès  
 Selon l'OWASP le mauvais contrôle d'accès ou Broken Access Control permet à un attaquant d'avoir accès à des fonctionnalités sans en avoir les privilèges. Cette menace laisse une opportunité pour les attaquants d'escalader les privilèges du serveur.
 
 Les vulnérabilités possibles sont dus à : 
@@ -73,4 +67,40 @@ Les vulnérabilités possibles sont dus à :
 
 ## Choix et mise en œuvre des contre-mesures pour contrer les risques
 
+### Faille cryptographique
 
+Pour parer cette éventualité il est important de : 
+* Ne pas utiliser de protocoles d'encryption obsolètes
+* Chiffrer le contenu transitant par HTTP avec du TLS (HTTPS)
+
+### Mauvais contrôle d'accès  
+
+Pour parer cette éventualité il est important de : 
+* Retirer les opérations CRUD des utilisateurs par défaut
+* Bloquer l'accès aux routes (privatiser les routes) sauf celles des routes publiques
+* Alerter les admins lorsqu'il y'a des tentatives suspectes dans les logs
+* Invalider les identifiants de session côté serveur après la déconnexion.
+* Utiliser des tokens JWT à durée de vie courte pour minimiser les risques.
+
+### Cross Site Scripting (XSS)
+
+Pour parer cette éventualité il est important de : 
+* Vérifier les inputs des utilisateurs et ne pas accepter(filtrer) les balises HTML.
+
+
+### SQL injection 
+
+Pour parer cette éventualité il est important de : 
+* Retirer les opérations CRUD des utilisateurs par défaut
+* L'utilisation des Object Relational Mapping Tools (ORMs)
+
+### Server Side Request Forgery (SSRF)
+
+Pour parer cette éventualité il est important de : 
+* Vérifier et sanitiser les inputs des utilisateurs.
+* Désactiver les redirections (nous avons une SPA, le problème est réglé)
+
+### Insecure Direct Object Reference
+
+* Sécuriser les routes en les rendants privées par défaut
+* Mise en place des firewalls
