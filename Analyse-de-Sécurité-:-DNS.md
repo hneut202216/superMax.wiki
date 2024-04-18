@@ -42,9 +42,9 @@ L'utilisation de Docker ici est important , il va permettre conteneuriser notre 
 | Menace                           | Probabilité | Impact | Estimation du risque | Contre-mesure                                           |
 |----------------------------------|-------------|--------|----------------------|---------------------------------------------------------|  
 |DDOS (Dénis de service)           |Faible       |Faible  |Faible                |Répartition des charges , Reverse Proxy                  |
-|DNS Spoofing                      |Moyen        |Moyen   |Moyen                 |DNSEC                                                    |
-|Cache Poissoning                  |Moyen        |Moyen   |Moyen                 |DNSEC                                                    |
-|DNS Tunneling                     |Moyen        |Faible  |Moyen                 |DNSSEC                                                   |
+|DNS Spoofing                      |Moyen        |Moyen   |Moyen                 |DNSEC , Reverse Proxy                                    |
+|Cache Poisoning                   |Moyen        |Moyen   |Moyen                 |DNSEC , Reverse Proxy                                    |
+|DNS Tunneling                     |Moyen        |Faible  |Moyen                 |DNSEC , Reverse Proxy                                    |
 
 
 
@@ -68,9 +68,9 @@ Les vulnérabilités possibles sont dus à :
 
 * Aucune validation pour les réponse DNS
 
-### Cache Poisonning 
+### Cache Poisoning  
 
-La cache poissoning est une attaque qui consiste a altéré la cache du serveur DNS qui est utiliser pour faire des réponse rapides car cette requête est souvent recommander ou récemment demander. (similaire au DNS Spoofing)
+La cache poisoning est une attaque qui consiste a altéré la cache du serveur DNS qui est utiliser pour faire des réponse rapides car cette requête est souvent recommander ou récemment demander. (similaire au DNS Spoofing)
 
 Les vulnérabilité possibles sont dus a : 
 * Aucune validation pour les réponse 
@@ -85,4 +85,38 @@ Les vulnérabilité possibles sont dus a :
 * Aucune surveillance sur le DNS serveur
 * Aucune restriction / filtrage DNS 
 
+
+## Contre Mesure
+
+
+### DDOS (Déni de service) 
+
+Pour parer cette éventualité il est important de : 
  
+*  
+* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+
+
+### DNS Spoofing 
+
+Pour parer cette éventualité il est important de : 
+* Chiffrer les requête DNS grâce a DNSSEC 
+* 
+* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+
+### Cache Poisoning  
+
+Pour parer cette éventualité il est important de : 
+* Chiffrer les requête DNS grâce a DNSSEC 
+* 
+* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+
+
+### DNS Tunneling 
+
+Pour parer cette éventualité il est important de : 
+* Chiffrer les requête DNS grâce a DNSSEC 
+* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+
+
+
