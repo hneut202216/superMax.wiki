@@ -8,9 +8,12 @@
 |Weili Zheng        |0ropo      |
 |Sébastien Vleminckx|Sebiche09  |
 
-## Shéma Réseaux
+## Schéma Réseaux
 
 <img width="408" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/c32f2932-12b8-4efa-a0f3-2fe06d40693e">
+
+***
+
 
 ## Identification des biens
 
@@ -54,6 +57,8 @@ Les ports ouverts sur le VPS sont identiques au docker.
 Nous pouvons observer dans le compose.yaml un volume liant le répertoire /etc/letsencrypt du conteneur et /certificate du vps.
 Nous avons également des volumes liant les données du conteneur au vps via le dossier docker-data
 
+
+***
 
 ## Vulnérabilités et menaces (DNS)
 
@@ -103,56 +108,8 @@ Les vulnérabilité possibles sont dus a :
 * Aucune restriction / filtrage DNS 
 
 
-## Contre Mesure
+***
 
-
-### DDOS (Déni de service) 
-
-Pour parer cette éventualité il est important de : 
- 
-* Mise a jour régulière
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-
-### DNS Spoofing 
-
-Pour parer cette éventualité il est important de : 
-* Chiffrer les requête DNS grâce a DNSSEC 
-* Utilisation de DNSRPZ
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-### Cache Poisoning  
-
-Pour parer cette éventualité il est important de : 
-* Chiffrer les requête DNS grâce a DNSSEC 
-* Utilisation de DNSRPZ
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-
-### DNS Tunneling 
-
-Pour parer cette éventualité il est important de : 
-* Chiffrer les requête DNS grâce a DNSSEC 
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-
-## Explication détaillé 
-
-### DNSSEC 
-
-Le DNSSEC est une technologie de sécurité dont le but va être de sécuriser un noms de domaine (DNS). Il protège contre les attaques de détournement DNS en ajoutant des signatures aux requête , est utile pour l'authentification des requête DNS. En utilisant DNSSEC, nous pouvons réduire les usurpation d'identité.
-
-### Reverse Proxy 
-
-un reverse proxy est un serveur qui se situe dans l'entreprise et a comme but de recevoir tout les requête externe , il se situe donc entre le le serveur DNS et les clients. Son but va être de filtrer les requête , si les requête lui semble bien il peut les transmettre au DNS dans le cas ou il remarque un problème il ne l'envoie pas. Il permet donc d'améliorer les performance du serveur DNS
-
-### Mise a jour régulière
-
-une mise a jour permet de tenir un service a jour avec ses nouvelle fonctionnalité et permet aussi de corriger certain bug.
-
-### DNSRPZ
-
-le DNSRPZ est un mécanisme de sécurité utilisé pour filtrer et contrôler les réponse DNS. Il permet au administrateur de bloquer les réponse grâce au règles qu'ils ont mis en place.
 
 
 ## Vulnérabilités et menaces(Web)
@@ -253,6 +210,8 @@ Pour parer cette éventualité il est important de :
 
 * Sécuriser les routes en les rendant privées par défaut
 * Mise en place des firewalls
+
+***
 
 
 ## Vulnérabilités et menaces (Mail)
@@ -369,3 +328,138 @@ Pour parer cette éventualité il est important de :
 Pour parer cette éventualité il est important de :
 
 - Chiffrement des données en transit et au repos
+
+***
+
+## Choix et mise en œuvre des contre-mesures pour contrer les risques (DNS)
+
+
+### DDOS (Déni de service) 
+
+Pour parer cette éventualité il est important de : 
+ 
+* Mise a jour régulière
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
+
+
+### DNS Spoofing 
+
+Pour parer cette éventualité il est important de : 
+* Chiffrer les requête DNS grâce a DNSSEC 
+* Utilisation de DNSRPZ
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
+
+### Cache Poisoning  
+
+Pour parer cette éventualité il est important de : 
+* Chiffrer les requête DNS grâce a DNSSEC 
+* Utilisation de DNSRPZ
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
+
+
+### DNS Tunneling 
+
+Pour parer cette éventualité il est important de : 
+* Chiffrer les requête DNS grâce a DNSSEC 
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
+
+
+## Explication détaillé 
+
+### DNSSEC 
+
+Le DNSSEC est une technologie de sécurité dont le but va être de sécuriser un noms de domaine (DNS). Il protège contre les attaques de détournement DNS en ajoutant des signatures aux requête , est utile pour l'authentification des requête DNS. En utilisant DNSSEC, nous pouvons réduire les usurpation d'identité.
+
+### Reverse Proxy 
+
+un reverse proxy est un serveur qui se situe dans l'entreprise et a comme but de recevoir tout les requête externe , il se situe donc entre le le serveur DNS et les clients. Son but va être de filtrer les requête , si les requête lui semble bien il peut les transmettre au DNS dans le cas ou il remarque un problème il ne l'envoie pas. Il permet donc d'améliorer les performance du serveur DNS
+
+### Mise a jour régulière
+
+une mise a jour permet de tenir un service a jour avec ses nouvelle fonctionnalité et permet aussi de corriger certain bug.
+
+### DNSRPZ
+
+le DNSRPZ est un mécanisme de sécurité utilisé pour filtrer et contrôler les réponse DNS. Il permet au administrateur de bloquer les réponse grâce au règles qu'ils ont mis en place.
+
+
+***
+## Choix et mise en œuvre des contre-mesures pour contrer les risques (Web)
+
+### Faille cryptographique
+
+Pour parer cette éventualité il est important de : 
+* Ne pas utiliser de protocoles d'encryption obsolètes
+* Chiffrer le contenu transitant par HTTP avec du TLS (HTTPS)
+
+### Mauvais contrôle d'accès  
+
+Pour parer cette éventualité il est important de : 
+* Retirer les opérations CRUD des utilisateurs par défaut
+* Bloquer l'accès aux routes (privatiser les routes) sauf celles des routes publiques
+* Alerter les admins lorsqu'il y'a des tentatives suspectes dans les logs
+* Invalider les identifiants de session côté serveur après la déconnexion.
+* Utiliser des tokens JWT à durée de vie courte pour minimiser les risques.
+
+### Cross Site Scripting (XSS)
+
+Pour parer cette éventualité il est important de : 
+* Vérifier les inputs des utilisateurs et ne pas accepter(filtrer) les balises HTML.
+
+
+### SQL injection 
+
+Pour parer cette éventualité il est important de : 
+* Retirer les opérations CRUD des utilisateurs par défaut
+* L'utilisation des Object Relational Mapping Tools (ORMs)
+
+### Server Side Request Forgery (SSRF)
+
+Pour parer cette éventualité il est important de : 
+* Vérifier et sanitiser les inputs des utilisateurs.
+* Désactiver les redirections (nous avons une SPA, le problème est réglé)
+
+### Insecure Direct Object Reference
+
+* Sécuriser les routes en les rendant privées par défaut
+* Mise en place des firewalls
+
+## Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+
+***
+
+## Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+###  Recovery Point Objective 
+
+Avec les ressources ainsi que l'expériences limitées que nous avons en notre possession, il est difficile d'estimer un Recovery Point Objective puisque nous ne savons nous même pas encore ce que représente la valeur des données perdues.
+
+###  Recovery Time Objective 
+
+Nous allons surement mettre en place un Recovery Time Objective de 12h, cela nous laissera le temps d'énumérer les vulnérabilités, de les analyser ainsi que d'agir en conséquence pour les corriger avec le peu de personnes que nous avons en effectifs.
+
+ 
+### Détections
+
+* Mettre en place une surveillance continue pour détecter les activité suspectes.(utilisation d'un proxy)
+* Analyser régulièrement les logs pour détecter toutes activité suspectes
+
+### Réactions
+
+* Définir un plans d'interventions de tout les rôles et responsabilité des membres de l'équipe administration pour une réactivité beaucoup plus efficace 
+* Formation des équipes pour que l'ensemble des membres ai les compétences optimal pour tout type d'attaque.
+* Communication optimal dans l'équipe dans les mise à jour et requête suspects.
+
+### Récupérations 
+
+* Utilisation de Backup sur d'autre serveur 
+* Utilisation d'outils tel que Ansible pour la récupérations . (ansible peut aussi être utile pour l'automatisations de déploiement)
+
+## Amélioration continue 
+
+* Mise en place d'un proxy 
+* Mise en place de formation pour les administrateurs
+* Mise en place de sensibilisation des utilisateurs 
+* Mise en place de plusieurs VPS pour les différents service
+* Demande de test a des entreprise tel que Approach qui test la sécurité des service , application
