@@ -116,4 +116,3 @@ Avec les ressources ainsi que l'expériences limitées que nous avons en notre p
 Nous allons surement mettre en place un Recovery Time Objective de 12h, cela nous laissera le temps d'énumérer les vulnérabilités ainsi que d'agir en conséquence pour les corriger.
 
 
-## Amélioration continue
