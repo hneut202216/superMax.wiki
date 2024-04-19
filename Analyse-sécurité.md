@@ -285,7 +285,10 @@ Les vulnérabilités possibles sont dus à :
 - Aucun chiffrement des données en transit
 - Aucun chiffrement des données au repos
 
-## Choix et mise en œuvre des contre-mesures pour contrer les risques
+***
+
+
+## Choix et mise en œuvre des contre-mesures pour contrer les risques (DNS)
 
 
 **DOS (Deni of service)** 
@@ -423,8 +426,6 @@ Pour parer cette éventualité il est important de :
 
 * Sécuriser les routes en les rendant privées par défaut
 * Mise en place des firewalls
-
-## Gestion des risques résiduels et procédures de détection/réaction/récupération
 
 
 ***
