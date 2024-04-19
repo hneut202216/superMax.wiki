@@ -11,9 +11,7 @@
 
 ## Shéma Réseaux
 
-
-<img width="417" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/0c191626-e41e-4392-b02c-ee46be67c788">
-
+<img width="408" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/c32f2932-12b8-4efa-a0f3-2fe06d40693e">
 
 ## Identification des biens
 
@@ -134,3 +132,36 @@ une mise a jour permet de tenir un service a jour avec ses nouvelle fonctionnali
 ### DNSRPZ
 
 le DNSRPZ est un mécanisme de sécurité utilisé pour filtrer et contrôler les réponse DNS. Il permet au administrateur de bloquer les réponse grâce au règles qu'ils ont mis en place.
+
+
+
+
+## Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+la gestion des risques résiduels est important car elle permet d'assurer une sécurité et une disponibilité des services.
+
+ 
+
+### Détections
+
+* Mettre en place une surveillance continue pour détecter les activité suspectes.(utilisation d'un proxy)
+* Analyser régulièrement les logs pour détecter toutes activité suspectes
+
+### Réactions
+
+* Définir un plans d'interventions de tout les rôles et responsabilité des membres de l'équipe administration pour une réactivité beaucoup plus efficace 
+* Formation des équipes pour que l'ensemble des membres ai les compétences optimal pour tout type d'attaque.
+* Communication optimal dans l'équipe dans les mise à jour et requête suspects.
+
+### Récupérations 
+
+* Utilisation de Backup sur d'autre serveur 
+* Utilisation d'outils tel que Ansible pour la récupérations . (ansible peut aussi être utile pour l'automatisations de déploiement)
+
+## Amélioration continue 
+
+* Mise en place d'un proxy 
+* Mise en place de formation pour les administrateurs
+* Mise en place de sensibilisation des utilisateurs 
+* Mise en place de plusieurs VPS pour les différents service
+* Demande de test a des entreprise tel que Approach qui test la sécurité des service , application
