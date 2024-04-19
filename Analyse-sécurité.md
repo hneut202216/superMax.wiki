@@ -332,43 +332,6 @@ Pour parer cette éventualité il est important de :
 
 - Chiffrement des données en transit et au repos
 
-***
-
-## Choix et mise en œuvre des contre-mesures pour contrer les risques (DNS)
-
-
-### DDOS (Déni de service) 
-
-Pour parer cette éventualité il est important de : 
- 
-* Mise a jour régulière
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-
-### DNS Spoofing 
-
-Pour parer cette éventualité il est important de : 
-* Chiffrer les requête DNS grâce a DNSSEC 
-* Utilisation de DNSRPZ
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-### Cache Poisoning  
-
-Pour parer cette éventualité il est important de : 
-* Chiffrer les requête DNS grâce a DNSSEC 
-* Utilisation de DNSRPZ
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-
-### DNS Tunneling 
-
-Pour parer cette éventualité il est important de : 
-* Chiffrer les requête DNS grâce a DNSSEC 
-* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
-
-
-## Explication détaillé 
-
 ### DNSSEC 
 
 Le DNSSEC est une technologie de sécurité dont le but va être de sécuriser un noms de domaine (DNS). Il protège contre les attaques de détournement DNS en ajoutant des signatures aux requête , est utile pour l'authentification des requête DNS. En utilisant DNSSEC, nous pouvons réduire les usurpation d'identité.
@@ -385,8 +348,8 @@ une mise a jour permet de tenir un service a jour avec ses nouvelle fonctionnali
 
 le DNSRPZ est un mécanisme de sécurité utilisé pour filtrer et contrôler les réponse DNS. Il permet au administrateur de bloquer les réponse grâce au règles qu'ils ont mis en place.
 
-
 ***
+
 ## Choix et mise en œuvre des contre-mesures pour contrer les risques (Web)
 
 ### Faille cryptographique
