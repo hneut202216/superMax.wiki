@@ -28,6 +28,17 @@ Comment empêcher cela ? :
     
 **Spam**
 
+Le spam consiste à envoyer des messages en masse à un grand nombre de destinataires sans leur consentement.
+
+Il y a différents type de spams , certain sont des escroqueries qui consiste a envoyer un mail contenant des liens ou fichiers qui pourrait permettent d'entrer dans un système (phishing). Par la suite il y a des publicité sans importances qui viennent en masse et donc non utile.      
+
+Comment empêcher ca ? : 
+
+* Filtres anti-spam 
+* Préventions des utilisateurs des boites mail de l2-1.ephec-ti.be
+* Utiliser des adresses e-mail temporaires pour certain site 
+
+
 **Phishing** : Courriers électroniques fraudleux prétendant provenir d'organisations légitimes dans le but de tromper l'utilisateurs afin de récupérer des informations sensibles tel que les mots de passe, les comptes bancaires,...
 
 Comment empêcher ca ? : 
@@ -39,6 +50,13 @@ Comment empêcher ca ? :
 
 **Attaque force brute**
 
+Les attaques par force brute sont des tentatives répétées visant à deviner les identifiants de connexion d'un compte. Les attaquants utilisent des logiciels , programmes informatiques pour automatiser la recherche des mots de passes des utilisateurs.
+
+
+Utilisation de mots de passe forts 
+Authentification à deux facteurs (2FA) 
+Surveillance des tentatives de connexion suspectes 
+Mise à jour des logiciels et des paramètres de sécurité 
 **Spoofing d'identité**
 
 **Fuites de données**
