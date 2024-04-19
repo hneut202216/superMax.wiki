@@ -12,9 +12,7 @@
 ## Shéma Réseaux
 
 
-<img width="605" alt="shema réseaux admin" src="https://github.com/hneut202216/superMax/assets/147071100/c9352f71-b458-4399-897e-365cd1d8d769">
-
-
+<img width="417" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/0c191626-e41e-4392-b02c-ee46be67c788">
 
 
 ## Identification des biens
