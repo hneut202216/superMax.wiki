@@ -1,9 +1,21 @@
 # Serveur mail
 
 ***
-## identification des biens à protéger
+## identification du bien
 
 Le serveur mail, de nom mail.l2-1.ephec-ti.be, héberge plusieurs adresses mails.
+
+Voici la liste des ports ouverts du conteneur docker mail : 
+- SMTP encapsulée TLS -> 25
+- IMAP4 encapsulée TLS -> 143
+- ESMTP -> 465
+- ESMTP encapsulée TLS -> 587
+- IMAP' -> 993
+
+Les ports ouverts sur le VPS sont identiques au docker.
+
+Nous pouvons observer dans le compose.yaml un volume liant le répertoire /etc/letsencrypt du conteneur et /certificate du vps.
+Nous avons également des volumes liant les données du conteneur au vps via le dossier docker-data
 
 ## Vulnérabilités et menaces
 
@@ -15,6 +27,8 @@ Le serveur mail, de nom mail.l2-1.ephec-ti.be, héberge plusieurs adresses mails
 | Attaque force brute| Faible    | Fort  | Moyen                | Politiques de mot de passe forts          |
 | Spoofing d'identité| Haute       | Fort   | Elevé                | SPF, DKIM, DMARC        |
 | Fuites de données | Haute      | Fort   | Très élevé        | Chiffrement des données en transit et au repos|
+
+## Analyse des vulnérabilités et menaces:
 
 **DOS (Deni of service)** : Vise à rendre un serveur de messagerie indisponible pour ses utilisateurs légitimes. L'attaquant peut procéder de différentes façon : 
 - _Inondations de requêtes_ -> l'attaquant envoie une grande quantité de requêtes simultanément au serveur de messagerie pour empêcher le serveur de répondre aux requêtes légitimes.
