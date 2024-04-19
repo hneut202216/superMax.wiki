@@ -10,7 +10,7 @@ Voici la liste des ports ouverts du conteneur docker mail :
 - IMAP4 encapsulée TLS -> 143
 - ESMTP -> 465
 - ESMTP encapsulée TLS -> 587
-- IMAP' -> 993
+- IMAP4 -> 993
 
 Les ports ouverts sur le VPS sont identiques au docker.
 
