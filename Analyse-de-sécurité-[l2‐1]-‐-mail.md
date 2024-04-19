@@ -65,8 +65,7 @@ Les vulnérabilités possibles sont dus à :
 Les attaques par force brute sont des tentatives répétées visant à deviner les identifiants de connexion d'un compte. Les attaquants utilisent des logiciels , programmes informatiques pour automatiser la recherche des mots de passes des utilisateurs.
 
 Les vulnérabilités possibles sont dus à :
-- Utilisation de mots de passe faibles au sein du vps
-- Pas d'authentification à deux facteurs (2FA) 
+- Utilisation de mots de passe faibles au sein du VPS 
 - Mauvaise surveillance des tentatives de connexion suspectes 
 - Aucune mise à jour des logiciels et des paramètres de sécurité 
 
