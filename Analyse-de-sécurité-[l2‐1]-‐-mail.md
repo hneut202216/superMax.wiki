@@ -5,7 +5,7 @@
 
 Le serveur mail, de nom mail.l2-1.ephec-ti.be, héberge plusieurs adresses mails.
 
-## Liste des vulnérabilités et menaces pesant sur ces biens
+## Vulnérabilités et menaces
 
 | Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                               |
 |-------------------------------|-------------|--------|----------------------|---------------------------------------------|
@@ -21,10 +21,10 @@ Le serveur mail, de nom mail.l2-1.ephec-ti.be, héberge plusieurs adresses mails
 - _Exploitation de vulnérabilités_ -> l'attaquant exploite des failles de sécurité dans le logiciel de messagerie pour causer un dysfonctionnement du serveur
 - _Attaques par réflexion et amplification_ -> envoi de requêtes falsifiées qui apparaissent comme provenant de la cible réelle, réponses massives coté serveur ayant un grand impact sur celui-ci
 
-Comment empêcher cela ? :
-- installation de pare-feu
-- système détection des intrusions
-- Mitigation des attaques DoS
+Les vulnérabilités possibles sont dus à :
+- La mise en place d'aucun pare-feu
+- système détection des intrusions inexistant
+- Aucune mitigation des attaques DoS
     
 **Spam**
 
@@ -32,34 +32,45 @@ Le spam consiste à envoyer des messages en masse à un grand nombre de destinat
 
 Il y a différents type de spams , certain sont des escroqueries qui consiste a envoyer un mail contenant des liens ou fichiers qui pourrait permettent d'entrer dans un système (phishing). Par la suite il y a des publicité sans importances qui viennent en masse et donc non utile.      
 
-Comment empêcher ca ? : 
+Les vulnérabilités possibles sont dus à :
 
-* Filtres anti-spam 
-* Préventions des utilisateurs des boites mail de l2-1.ephec-ti.be
-* Utiliser des adresses e-mail temporaires pour certain site 
+* Filtres anti-spam inexistant
+* aucune préventions des utilisateurs des boites mail de l2-1.ephec-ti.be
+* Ne pas utiliser des adresses e-mail temporaires pour certain site 
 
 
 **Phishing** : Courriers électroniques fraudleux prétendant provenir d'organisations légitimes dans le but de tromper l'utilisateurs afin de récupérer des informations sensibles tel que les mots de passe, les comptes bancaires,...
 
-Comment empêcher ca ? : 
-- Filtrage des courriers
-- Surveillance du trafic
-- Sensibilisation des utilisateurs
-- Utilisation de solutions de sécurité avancées
-- Authentification des courriers en utilisant des méthodes telles que SPF, DKIM et DMARC pour vérifier l'authenticité des courriels entrants
+Les vulnérabilités possibles sont dus à : 
+- Aucun filtrage des courriers
+- Manque de surveillance du trafic
+- peu voir aucune sensibilisation des utilisateurs
+- L'oubli d'utiliser des solutions de sécurité avancées 
+- Aucune authentification des courriers en utilisant des méthodes telles que SPF, DKIM et DMARC pour vérifier l'authenticité des courriels entrants
 
 **Attaque force brute**
 
 Les attaques par force brute sont des tentatives répétées visant à deviner les identifiants de connexion d'un compte. Les attaquants utilisent des logiciels , programmes informatiques pour automatiser la recherche des mots de passes des utilisateurs.
 
+Les vulnérabilités possibles sont dus à :
+- Utilisation de mots de passe faibles au sein du vps
+- Pas d'authentification à deux facteurs (2FA) 
+- Mauvaise surveillance des tentatives de connexion suspectes 
+- Aucune mise à jour des logiciels et des paramètres de sécurité 
 
-Utilisation de mots de passe forts 
-Authentification à deux facteurs (2FA) 
-Surveillance des tentatives de connexion suspectes 
-Mise à jour des logiciels et des paramètres de sécurité 
 **Spoofing d'identité**
+
+Falsification des adresses électronique de l'expéditeur pour faire croire à un courrier légitime. Souvent, le spoofing d'identité est utilisé pour par la suite faire du phishing* sur les utilisateurs.
+
+Les vulnérabilités possibles sont dus à :
+- Configuration DNS du VPS inadéquate
+- Mauvaise formation des utilisateurs
+- Utilisation de solution anti-spoofing peu avancé
 
 **Fuites de données**
 
+Si les serveurs de messagerie sont mal configurés, des vulnérabilités peuvent être exploitées par des attaquants et par conséquent, les informations sensibles du serveur mail.l2-1.ephec-ti.be peuvent divulguées.
 
-
+Les vulnérabilités possibles sont dus à :
+- Aucun chiffrement des données en transit
+- Aucun chiffrement des données au repos
