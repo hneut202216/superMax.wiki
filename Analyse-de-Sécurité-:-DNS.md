@@ -93,30 +93,46 @@ Les vulnérabilité possibles sont dus a :
 
 Pour parer cette éventualité il est important de : 
  
-*  
-* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+* Mise a jour régulière
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
 
 
 ### DNS Spoofing 
 
 Pour parer cette éventualité il est important de : 
 * Chiffrer les requête DNS grâce a DNSSEC 
-* 
-* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+* Utilisation de DNSRPZ
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
 
 ### Cache Poisoning  
 
 Pour parer cette éventualité il est important de : 
 * Chiffrer les requête DNS grâce a DNSSEC 
-* 
-* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+* Utilisation de DNSRPZ
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
 
 
 ### DNS Tunneling 
 
 Pour parer cette éventualité il est important de : 
 * Chiffrer les requête DNS grâce a DNSSEC 
-* Filtrer et surveiller le DNS grâce a un Reverse-Proxy (image docker existante)
+* Filtrer et surveiller le DNS grâce a un Reverse Proxy (image docker existante)
 
 
+## Explication détaillé 
 
+### DNSSEC 
+
+Le DNSSEC est une technologie de sécurité dont le but va être de sécuriser un noms de domaine (DNS). Il protège contre les attaques de détournement DNS en ajoutant des signatures aux requête , est utile pour l'authentification des requête DNS. En utilisant DNSSEC, nous pouvons réduire les usurpation d'identité.
+
+### Reverse Proxy 
+
+un reverse proxy est un serveur qui se situe dans l'entreprise et a comme but de recevoir tout les requête externe , il se situe donc entre le le serveur DNS et les clients. Son but va être de filtrer les requête , si les requête lui semble bien il peut les transmettre au DNS dans le cas ou il remarque un problème il ne l'envoie pas. Il permet donc d'améliorer les performance du serveur DNS
+
+### Mise a jour régulière
+
+une mise a jour permet de tenir un service a jour avec ses nouvelle fonctionnalité et permet aussi de corriger certain bug.
+
+### DNSRPZ
+
+le DNSRPZ est un mécanisme de sécurité utilisé pour filtrer et contrôler les réponse DNS. Il permet au administrateur de bloquer les réponse grâce au règles qu'ils ont mis en place.
