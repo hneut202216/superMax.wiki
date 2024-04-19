@@ -102,5 +102,18 @@ Pour parer cette éventualité il est important de :
 
 ### Insecure Direct Object Reference
 
-* Sécuriser les routes en les rendants privées par défaut
+* Sécuriser les routes en les rendant privées par défaut
 * Mise en place des firewalls
+
+## Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+### Risques résiduels:
+
+###  Recovery Point Objective 
+Avec les ressources ainsi que l'expériences limitées que nous avons en notre possession il est difficile d'estimer un Recovery Point Objective puisque nous ne savons nous même pas encore ce que représente la valeur des données perdues.
+
+###  Recovery Time Objective 
+Nous allons surement mettre en place un Recovery Time Objective de 12h, cela nous laissera le temps d'énumérer les vulnérabilités ainsi que d'agir en conséquence pour les corriger.
+
+
+## Amélioration continue
