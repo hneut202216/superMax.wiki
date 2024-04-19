@@ -38,7 +38,6 @@ Nous avons également des volumes liant les données du conteneur au vps via le 
 Les vulnérabilités possibles sont dus à :
 - La mise en place d'aucun pare-feu
 - système détection des intrusions inexistant
-- Aucune mitigation des attaques DoS
     
 **Spam**
 
@@ -59,8 +58,7 @@ Les vulnérabilités possibles sont dus à :
 - Aucun filtrage des courriers
 - Manque de surveillance du trafic
 - peu voir aucune sensibilisation des utilisateurs
-- L'oubli d'utiliser des solutions de sécurité avancées 
-- Aucune authentification des courriers en utilisant des méthodes telles que SPF, DKIM et DMARC pour vérifier l'authenticité des courriels entrants
+
 
 **Attaque force brute**
 
@@ -88,3 +86,47 @@ Si les serveurs de messagerie sont mal configurés, des vulnérabilités peuvent
 Les vulnérabilités possibles sont dus à :
 - Aucun chiffrement des données en transit
 - Aucun chiffrement des données au repos
+
+## Choix et mise en œuvre des contre-mesures pour contrer les risques
+
+
+**DOS (Deni of service)** 
+   
+Pour parer cette éventualité il est important de :
+
+- Utilisation de services de mitigation DoS
+- Limiter le nombre de connexions simultanées
+
+**Spam**
+
+Pour parer cette éventualité il est important de :
+
+- COnfiguration de filtres anti-spam
+- Utilisation de listes noires (blacklists)
+
+**Phishing** 
+
+Pour parer cette éventualité il est important de :
+
+- Sensibilisation des utilisateurs 
+- Configuration de filtres anti-phishing
+
+**Attaque force brute**
+
+Pour parer cette éventualité il est important de :
+
+- Politiques de mots de passes robustes
+- Authentification à deux facteurs (2FA)
+
+**Spoofing d'identité**
+
+Pour parer cette éventualité il est important de :
+
+- Utilisation de SPF, DKIM et DMARC pour authentifier les courriels
+- COnfiguration enregistrements DNS appropriés
+
+**Fuites de données**
+
+Pour parer cette éventualité il est important de :
+
+- Chiffrement des données en transit et au repos
