@@ -422,7 +422,8 @@ Nous allons surement mettre en place un Recovery Time Objective de 12h, cela nou
 
 ## Amélioration continue 
 
-* Mise en place d'un proxy 
+* Mise en place d'un reverse-proxy (avec Nginx)
+* Mise en place d'un load balancer
 * Mise en place de formation pour les administrateurs
 * Mise en place de sensibilisation des utilisateurs 
 * Mise en place de plusieurs VPS pour les différents service
