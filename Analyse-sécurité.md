@@ -10,7 +10,8 @@
 
 ## Schéma Réseaux
 
-<img width="408" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/c32f2932-12b8-4efa-a0f3-2fe06d40693e">
+<img width="412" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/ce6ff02b-6185-4bdb-8abd-cfb6eb035950">
+
 
 ***
 
