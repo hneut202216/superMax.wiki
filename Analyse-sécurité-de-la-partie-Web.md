@@ -2,9 +2,15 @@
 
 ## Identification du bien 
 
+### Serveur Web  
+
 Nous avons lancé un serveur Web sur base du logiciel Nginx. Celui ci agit comme un serveur web ainsi que reverse proxy. On lui a lié une base de données MySQL. 
 
 On utilise des conteneurs docker pour les lancer. Le serveur web tourne sur le port 80 et 443 tandis que la base de données tourne sur le port 3306, cependant les requêtes HTTP sont redirigés vers le port 443.
+
+### Base de données
+
+Il s'agit d'une base de données créer en MySql, on a appelé le container DB et on l'a lancé sur le port 3306. On l'a build sur base de l'image de mysql et on a crée un User avec des droits limités (pas de CRUD) pour des raisons de sécurité. Nous n'avons heureusement pas beaucoup de données dans tous les cas. Il tourne sur un réseau qui s'appelle db_network.
 
 ## Vulnérabilités et menaces
 
@@ -66,33 +72,26 @@ Pour parer cette éventualité il est important de :
 * Ne pas utiliser de protocoles d'encryption obsolètes
 * Chiffrer le contenu transitant par HTTP avec du TLS (HTTPS)
 * Rediriger le traffic sur le port 443
+* Cacher les directories aux yeux des users
 
-### Mauvais contrôle d'accès  
+### Élévation des privilèges  
 
 Pour parer cette éventualité il est important de : 
 * Retirer les opérations CRUD des utilisateurs par défaut
-* Bloquer l'accès aux routes (privatiser les routes) sauf celles des routes publiques
 * Alerter les admins lorsqu'il y'a des tentatives suspectes dans les logs
-* Invalider les identifiants de session côté serveur après la déconnexion.
-* Utiliser des tokens JWT à durée de vie courte pour minimiser les risques.
-
-### Cross Site Scripting (XSS)
-
-Pour parer cette éventualité il est important de : 
-* Vérifier les inputs des utilisateurs et ne pas accepter(filtrer) les balises HTML.
+* Cacher les directories aux yeux des users.
 
 
 ### SQL injection 
 
 Pour parer cette éventualité il est important de : 
 * Retirer les opérations CRUD des utilisateurs par défaut
-* L'utilisation des Object Relational Mapping Tools (ORMs)
 
 ### Server Side Request Forgery (SSRF)
 
 Pour parer cette éventualité il est important de : 
 * Vérifier et sanitiser les inputs des utilisateurs.
-* Désactiver les redirections (nous avons une SPA, le problème est réglé)
+* Désactiver les redirections depuis l'URL
 
 ### Insecure Direct Object Reference
 
