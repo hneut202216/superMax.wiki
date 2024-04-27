@@ -10,18 +10,17 @@ On utilise des conteneurs docker pour les lancer. Le serveur web tourne sur le p
 
 | Menace                           | Probabilité | Impact | Estimation du risque | Contre-mesure                                           |
 |----------------------------------|-------------|--------|----------------------|---------------------------------------------------------|                                   
-| Faille cryptographique           | Haute       | Moyen  | Elevé                | Mise à jour et sécurisation avec HTTPS                  |
-| Mauvais contrôle d'accès         | Moyenne     | Fort   | Elevé                | Filtrage d'accès et isolation des services              |
-| Cross site scripting (XSS)       | Faible      | Faible | Faible               | Mise à jour, surveillance et pare-feu adéquat           |
+| Élévation des privilèges  | moyen       | Elevé  | Elevé                | Vérification des droits users + respect du principe de moindre privilège                |
+| Exposition de données sensibles  | Haute       | Moyen  | Elevé                | Mise à jour et sécurisation avec HTTPS                 |
 | SQL injection                    | Faible      | Elevé  | Moyen                | Principe du privilège moindre, restreindre les inputs   |
 | Server Side Request Forgery      | Faible      | Elevé  | Moyen                | Mettre en place une DMZ, firewall                       |
 | Insecure Direct Object Reference | Faible      | Moyen  | Moyen                | Firewall, sécurisation API                              |            
 
 ## Analyse des vulnérabilités et menaces:
 
-### Faille cryptographique
+### Exposition de données sensibles
 
-Selon l'OWASP, cette menace est responsable de l'exposition/la fuite de données sensibles à des personnes mal intentionnées. Elle compromet l'intégralité et l'authenticité des données si on suit le schéma CIA. 
+Selon l'OWASP, cette menace est responsable de l'exposition/la fuite de données sensibles à des personnes mal intentionnées. Elle compromet l'intégralité des données sur notre service web si on suit le schéma CIA. 
 
 Les vulnérabilités possibles sont dus à : 
 * Un manque de mise à jour régulière des protocoles d'encryption(chiffrement) tel que TLS
@@ -30,22 +29,15 @@ Les vulnérabilités possibles sont dus à :
 * L'utilisation de fonctions de hashage dépassée tel que MD1 ou SHA1
 
 
-### Mauvais contrôle d'accès  
-Selon l'OWASP le mauvais contrôle d'accès ou Broken Access Control permet à un attaquant d'avoir accès à des fonctionnalités sans en avoir les privilèges. Cette menace laisse une opportunité pour les attaquants d'escalader les privilèges du serveur.
+### Élévation des privilèges
+
+Selon l'OWASP le "privilege escalation" ou l'élévation des privilèges permet à un attaquant d'avoir accès à des fonctionnalités dont il n'est pas censé avoir les permissions. Cette menace laisse une opportunité pour les attaquants d'escalader les privilèges du serveur et de prendre le contrôle du serveur puis de l'infrastructure. Elle survient seule ou peut aussi être une conséquence des autres vulnérabilités.
 
 Les vulnérabilités possibles sont dus à : 
 * Au non respect du principe de privilèges moindres pour un utilisateur
-* La modification de l'URL permet de bypass certaines restrictions
-* La Manipulation des metadatas, comme la falsification d'un JSON Web Token (JWT), ou un cookie ou un champ caché manipulé pour élever les privilèges ou abuser de l'invalidation du JWT. (Selon l'OWASP)
-* De mauvaises configurations CORS qui permet d'accéder à l'API même si les sources ne sont pas vérifiées.
+* L'utilisation de logiciel ou d'un système qui n'est pas mis à jour
+* L'oubli d'empêcher l'exécution des commandes système sur la DB
 
-### Cross Site Scripting (XSS)
-
-Le Cross-Site Scripting (XSS) est une vulnérabilité de sécurité qui permet à un attaquant d'exécuter des scripts du côté client. Selon l'OWASP, les attaquants exploitent souvent les XSS pour voler des informations sensibles, comme les cookies de session, ou pour effectuer des actions malveillantes au nom de l'utilisateur, comme le vol de sessions ou la redirection vers des sites malveillants.
-
-
-Les vulnérabilités possibles sont dus à : 
-* Manque de vérification des inputs de l'utilisateur
 
 
 ### SQL injection
@@ -64,14 +56,16 @@ Server Side Request Forgery (SSRF) est une vulnérabilité qui permet à un atta
 
 Les vulnérabilités possibles sont dus à : 
 * Récupération d'une ressource distante sans valider l'URL utilisateur (selon l'OWASP)
+* Autoriser les redirections par lien dnas l'URL
 
 ## Choix et mise en œuvre des contre-mesures pour contrer les risques
 
-### Faille cryptographique
+### Exposition de données sensibles
 
 Pour parer cette éventualité il est important de : 
 * Ne pas utiliser de protocoles d'encryption obsolètes
 * Chiffrer le contenu transitant par HTTP avec du TLS (HTTPS)
+* Rediriger le traffic sur le port 443
 
 ### Mauvais contrôle d'accès  
 
