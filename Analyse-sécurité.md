@@ -169,43 +169,6 @@ Les vulnérabilités possibles sont dus à :
 * Récupération d'une ressource distante sans valider l'URL utilisateur (selon l'OWASP)
 * Autoriser les redirections par lien dans l'URL
 
-## Choix et mise en œuvre des contre-mesures pour contrer les risques
-
-### Exposition de données sensibles
-
-Pour parer cette éventualité il est important de : 
-* Ne pas utiliser de protocoles d'encryption obsolètes
-* Chiffrer le contenu transitant par HTTP avec du TLS (HTTPS)
-* Rediriger le traffic sur le port 443
-* Cacher les directories aux yeux des users
-
-### Élévation des privilèges  
-
-Pour parer cette éventualité il est important de : 
-* Retirer les opérations CRUD des utilisateurs par défaut
-* Alerter les admins lorsqu'il y'a des tentatives suspectes dans les logs
-* Cacher les directories aux yeux des users.
-
-
-### SQL injection 
-
-Pour parer cette éventualité il est important de : 
-* Retirer les opérations CRUD des utilisateurs par défaut
-
-### Server Side Request Forgery (SSRF)
-
-Pour parer cette éventualité il est important de : 
-* Vérifier et sanitiser les inputs des utilisateurs.
-* Désactiver les redirections depuis l'URL
-
-### Insecure Direct Object Reference
-
-* Sécuriser les routes en les rendant privées par défaut
-* Mise en place des firewalls
-
-
-***
-
 
 ## Vulnérabilités et menaces (Mail)
 
@@ -345,38 +308,32 @@ le DNSRPZ est un mécanisme de sécurité utilisé pour filtrer et contrôler le
 
 ## Choix et mise en œuvre des contre-mesures pour contrer les risques (Web)
 
-### Faille cryptographique
+### Exposition de données sensibles
 
 Pour parer cette éventualité il est important de : 
 * Ne pas utiliser de protocoles d'encryption obsolètes
 * Chiffrer le contenu transitant par HTTP avec du TLS (HTTPS)
+* Rediriger le traffic sur le port 443
+* Cacher les directories aux yeux des users
 
-### Mauvais contrôle d'accès  
+### Élévation des privilèges  
 
 Pour parer cette éventualité il est important de : 
 * Retirer les opérations CRUD des utilisateurs par défaut
-* Bloquer l'accès aux routes (privatiser les routes) sauf celles des routes publiques
 * Alerter les admins lorsqu'il y'a des tentatives suspectes dans les logs
-* Invalider les identifiants de session côté serveur après la déconnexion.
-* Utiliser des tokens JWT à durée de vie courte pour minimiser les risques.
-
-### Cross Site Scripting (XSS)
-
-Pour parer cette éventualité il est important de : 
-* Vérifier les inputs des utilisateurs et ne pas accepter(filtrer) les balises HTML.
+* Cacher les directories aux yeux des users.
 
 
 ### SQL injection 
 
 Pour parer cette éventualité il est important de : 
 * Retirer les opérations CRUD des utilisateurs par défaut
-* L'utilisation des Object Relational Mapping Tools (ORMs)
 
 ### Server Side Request Forgery (SSRF)
 
 Pour parer cette éventualité il est important de : 
 * Vérifier et sanitiser les inputs des utilisateurs.
-* Désactiver les redirections (nous avons une SPA, le problème est réglé)
+* Désactiver les redirections depuis l'URL
 
 ### Insecure Direct Object Reference
 
