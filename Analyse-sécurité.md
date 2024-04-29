@@ -340,6 +340,18 @@ Pour parer cette éventualité il est important de :
 * Sécuriser les routes en les rendant privées par défaut
 * Mise en place des firewalls
 
+## Choix et mise en œuvre des contre-mesures pour contrer les risques (mail)
+
+
+### SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail) et DMARC (Domain-based Message Authentication, Reporting, and Conformance) sont utilisées pour authentifier les e-mails sortants et entrants :
+
+- SPF spécifie les adresses IP autorisées à envoyer des e-mails pour un domaine donné.
+- DKIM ajoute une signature numérique à chaque e-mail sortant pour vérifier son authenticité.
+- DMARC fournit une politique de validation pour les e-mails, spécifiant comment les serveurs de messagerie doivent traiter les e-mails qui ne passent pas les vérifications SPF et DKIM.
+
+### Mitigation DoS (Denial of Service)
+La mitigation DoS fait référence à des techniques et des services utilisés pour att
+
 
 ***
 
