@@ -342,6 +342,43 @@ Pour parer cette éventualité il est important de :
 
 ## Choix et mise en œuvre des contre-mesures pour contrer les risques (mail)
 
+### Phishing
+Pour parer cette éventualité il est important de :
+
+- Former les utilisateurs à reconnaître les tentatives de phishing et à signaler les e-mails suspects.
+- Utiliser des filtres anti-phishing avancés.
+- Configurer SPF, DKIM et DMARC (voir définition en dessous).
+
+### Spoofing d'identité
+Pour parer cette éventualité il est important de :
+
+- Configurer SPF, DKIM et DMARC (voir définition en dessous).
+- Mettre en place les enregistrements DNS nécessaires.
+
+### Fuites de données
+Pour parer cette éventualité il est important de :
+
+- Utiliser le chiffrement pour protéger les données sensibles.
+- Mettre en œuvre DNSSEC.
+
+### Utilisation abusive des e-mails
+Pour parer cette éventualité il est important de :
+
+- Souscrire à des services de filtrage des e-mails.
+- Configurer des limites sur le nombre de connexions simultanées.
+
+### Usurpation d'identité (spoofing)
+Pour parer cette éventualité il est important de :
+
+- Exiger des mots de passe forts et les changer périodiquement.
+- Activer l'authentification à deux facteurs pour renforcer la sécurité des comptes de messagerie.
+
+### Attaques par déni de service (DoS)
+Pour parer cette éventualité il est important de :
+
+- S'abonner à des services de mitigation DoS.
+- Configurer des pare-feux.
+
 
 ### SPF (Sender Policy Framework), DKIM (DomainKeys Identified Mail) et DMARC (Domain-based Message Authentication, Reporting, and Conformance) sont utilisées pour authentifier les e-mails sortants et entrants :
 
@@ -350,8 +387,7 @@ Pour parer cette éventualité il est important de :
 - DMARC fournit une politique de validation pour les e-mails, spécifiant comment les serveurs de messagerie doivent traiter les e-mails qui ne passent pas les vérifications SPF et DKIM.
 
 ### Mitigation DoS (Denial of Service)
-La mitigation DoS fait référence à des techniques et des services utilisés pour att
-
+La mitigation DoS fait référence à des techniques et des services utilisés pour attaques par déni de service (DoS).
 
 ***
 
@@ -364,7 +400,6 @@ Avec les ressources ainsi que l'expériences limitées que nous avons en notre p
 ###  Recovery Time Objective 
 
 Nous allons surement mettre en place un Recovery Time Objective de 12h, cela nous laissera le temps d'énumérer les vulnérabilités, de les analyser ainsi que d'agir en conséquence pour les corriger avec le peu de personnes que nous avons en effectifs.
-
  
 ### Détections
 
