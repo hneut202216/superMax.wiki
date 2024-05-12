@@ -29,9 +29,6 @@ Lorsque vous exécutez la commande `docker logs`, vous spécifiez le nom ou l'ID
 Ce sont respectivement des commandes linux qui permettent d'afficher les processus en cours d'execution(ps) et de tuer une tâche au choix (kill).
 
 
-## pkexec
-
-
 # Analyse des symptômes
 Sur les vps "redbull","ferrari", nous avons identifier plusieurs problèmes:
 
