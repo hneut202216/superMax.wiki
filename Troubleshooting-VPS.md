@@ -84,4 +84,6 @@ Dans un premier temps pour régler le problème status assigned, on a essayé de
 
 Pour régler ce problème, on a analysé les vulnérabilités sur le vps. Comme on a pu se connecter en ssh avec l'user qu'il s'est crée. On a d'abord vérifié les outils qui étaient à disposition. On a vite remarqué que curl et wget étaient installés. On en a profité pour installer un script d'énumération des vulnérabilités potentielles présentes sur l'appareil appelé LinPeas. En parallèle du scan linPEAS on a aussi chercher la version du kernel avec uname. On a essayé de collecter un max d'infos. Nous n'avons pas eu le temps de tester beaucoup de vecteurs d'escalation comme nous avions fait une demande pour réinitialiser le vps mais nous avons noter la possibilité d'exploiter pkexec pour lancer des processus avec l'équivalent des droits d'un sudo. C'est un risque qui est surement présent sur nos autres vps donc nous l'avons tenu en compte.
 
+Un autre vecteur d'escalation que nous avons noté c'est le fait que certains services ont hérités du droit d'exécution "s", ce qui signifie qu'il est lancé avec l'autorisation de son user. On a trouvé certains fichiers bin qui permettaient de s'exécuter avec les droits roots temporairement mais encore une fois nous n'avions pas encore testé la piste en profondeur pour voir ou elle aboutit...
+
 
