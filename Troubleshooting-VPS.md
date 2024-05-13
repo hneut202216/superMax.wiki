@@ -80,7 +80,7 @@ En analysant les symptômes avec le status assigned à l'infini et le service en
 
 Dans un premier temps pour régler le problème status assigned, on a essayé de lire les logs du service. Ce n'était pas possible puisqu'il ne s'est pas encore lancé. Cependant on a remarqué en relançant plusieurs fois le service qu'il s'agissait toujours du même node celui de "redbull". On a essayé de lancer les replicas que sur lui en appliquant le flag constraint lors d'un docker service create. Grâce à l'output de cette commande on a pu confirmer que le problème venait du node manager "redbull". Pour régler ce problème, on a du redémarrer le vps en mettant à jour Docker afin d'avoir la même version sur les 2 vps qu'on avait à disposition.
 
-## Problème d'authentification sur le vps "mcclaren"
+## Problème d'acquisition des droits "root" sur le vps "mcclaren"
 
 Pour régler ce problème, on a analysé les vulnérabilités sur le vps. Comme on a pu se connecter en ssh avec l'user qu'il s'est crée. On a d'abord vérifié les outils qui étaient à disposition. On a vite remarqué que curl et wget étaient installés. On en a profité pour installer un script d'énumération des vulnérabilités potentielles présentes sur l'appareil appelé LinPeas. En parallèle du scan linPEAS on a aussi chercher la version du kernel avec uname. On a essayé de collecter un max d'infos. Nous n'avons pas eu le temps de tester beaucoup de vecteurs d'escalation comme nous avions fait une demande pour réinitialiser le vps mais nous avons noter la possibilité d'exploiter pkexec pour lancer des processus avec l'équivalent des droits d'un sudo. C'est un risque qui est surement présent sur nos autres vps donc nous l'avons tenu en compte.
 
