@@ -106,4 +106,7 @@ Pour régler ce problème, on a analysé les vulnérabilités sur le vps. Comme 
 
 Un autre vecteur d'escalation que nous avons noté c'est le fait que certains services ont hérités du droit d'exécution "s", ce qui signifie qu'il est lancé avec l'autorisation de son user. On a trouvé certains fichiers bin qui permettaient de s'exécuter avec les droits roots temporairement mais encore une fois nous n'avions pas encore testé la piste en profondeur pour voir ou elle aboutit...
 
+Je n'afficherai pas les résultats du scan car cela compromettrait la sécurité de nos vps mais je peux montrer le début de la sortie du script qui explique un peu comment lire les résultats obtenus.
+
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2022.18.22.png)
 
