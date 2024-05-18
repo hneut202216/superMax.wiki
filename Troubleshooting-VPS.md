@@ -14,6 +14,9 @@ Htop est un outil de surveillance du système en ligne de commande qui offre une
 
 La commande df (Disk Free) est un outil en ligne de commande permettant d'afficher l'utilisation de l'espace disque sur les systèmes Unix . Elle présente les informations sur les systèmes de fichiers montés, dont l'espace utilisé et l'espace disponible. L'utilisation de df était parfois très pratique pour savoir l'espace disque qu'il restait sur notre VPS. Cela nous a permis de surveillé et de supprimé les ressources non necessaires.
 
+## du
+La commande du (Disk Usage) est un utilitaire en ligne de commande sur les systèmes Unix et Linux. Elle permet de vérifier l'espace disque utilisé par des fichiers et des répertoires.
+
 ## linpeas
 
 Linpeas est un outil d'énumération pour les systèmes Linux, c'est un script qui automatise la recherche de vulnérabilités, de configurations incorrectes et de vecteur d'escalation de privilèges sur un système Linux. Il effectue une analyse complète du système, collectant des informations sur les utilisateurs, les processus, les fichiers, les services réseau, les autorisations sudo, les tâches planifiées, les fichiers de configuration sensibles, et d'autres. Linpeas génère un rapport détaillé qui résume les résultats de l'analyse et met en évidence les problèmes potentiels de sécurité. Linpeas aura été utile pour savoir les failles potentiellement présentes, c'est assez utile pour passer sur les faiblesses du VPS pour la première fois.
@@ -33,6 +36,7 @@ Ce sont respectivement des commandes linux qui permettent d'afficher les process
 Sur les vps "redbull","ferrari", nous avons identifier plusieurs problèmes:
 
 * Le VPS écrivait super lentement et "freeze"
+* Certains containers "crashaient"
 * Il n'était pas possible de rajouter d'autres managers
 * Les services swarm ne se lançaient pas
 
@@ -49,6 +53,22 @@ On a installé htop pour monitorer les performances de la machine, on pensait qu
 On a aussi profité de l'occasion pour regarder l'espace disque qu'il nous restait ainsi que de faire un tri de ce qui était utile.
 
 Nous avons eu une piste qui montrait que le problème viendrait d'un processus en particulier grâce à ps.
+
+## Crash des containers
+
+Lorsque nous avons eu certains conteneurs qui ont crashés, nous avons d'abord été voir dans les logs et avons remarqué que le problème venait du fait que le VPS n'avait plus assez d'espace disque pour écrire. 
+
+Avec la commande df, on savait voir les capacités de stockages disponibles sur les partitions de disques. En effet on observe qu'il a atteint les 100% pour notre machine.
+
+![df résultats](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2018.59.35.png)
+
+En utilisant la commande du on a pu localiser les fichiers qui prenaient tant de place. On a utilisé plusieurs fois la commande du pour limiter nos résultats et trouver la source du problème. Il s'agissait des node modules de notre projet en devWeb3. En effet à eux seuls ils suffisent à occuper entre 19 et 20 Gb de notre machine, ce qui représente la capacité de stockage max de notre vps.
+
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2019.03.44.png)
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2019.04.28.png)
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2019.06.53.png)
+
+
 
 ## Docker Swarm 
 
