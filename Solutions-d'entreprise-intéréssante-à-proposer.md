@@ -1,6 +1,8 @@
 # enum4Linux
 
-Enum4linux est un outil open-source conçu pour interroger et extraire des informations d'un serveur Windows via le protocole SMB (Server Message Block). Principalement utilisé dans les tests de pénétration et les audits de sécurité, cet outil permet de récupérer des informations sensibles qui peuvent aider à évaluer la sécurité d'un système.
+De nos jours je pense qu'smb est souvent utilisé en entreprise pour partager des dossiers en communs afin de collaborer sur divers projets. Il est important de protéger ces services, car comme tous en IT si quelque chose est mal configuré, il peut servir de vecteur d'attaque.
+
+Enum4linux est un outil open-source conçu pour interroger et extraire des informations d'un serveur Windows via le protocole SMB (Server Message Block et marche aussi avec Samna). Cet outil permet de récupérer des informations sensibles qui peuvent aider à évaluer la sécurité d'un système.
 
 ### Fonctionnalités principales d'enum4linux :
 
@@ -27,9 +29,5 @@ enum4linux -a 192.168.1.10
 ```
 L'option `-a` indique à enum4linux de réaliser toutes les étapes d'énumération disponibles.
 
-### Précautions et utilisation éthique :
-
-Comme avec tout outil de test de sécurité, il est important d'utiliser enum4linux de manière éthique et légale. Assurez-vous d'avoir l'autorisation appropriée avant de scanner ou d'énumérer un réseau ou un serveur.
-
-En résumé, enum4linux est un outil puissant pour la collecte d'informations sur les réseaux Windows, facilitant ainsi l'identification des vulnérabilités potentielles.
+En résumé, enum4linux est un outil puissant pour la collecte d'informations sur les réseaux Windows(ou Windows hybride Linux), ce qui facilite l'identification des vulnérabilités potentielles dans le réseau d'une entreprise. 
 
