@@ -36,6 +36,14 @@ LinPeas est utile pour les administrateurs système, les pentesteurs, pour s'ass
 4. **Analyse les résultats** :
    LinPeas va générer un rapport dans le terminal. On pourra lire et analyser ce rapport à notre aise.
 
+5. **Exemple**:
+   Encore une fois pour des raisons de sécurités, je n'afficherai pas le résultat que renvoie l'analyse fournie par LinPeas.
+
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2022.18.22.png)
+
+
+
+
 ## Conclusion
 
 LinPeas c'est un script utiliser pour énumérer les vulnérabilités d'une machine Linux. Si on veut savoir ce qui se passe sur la machine et s'assurer qu'il n'y ait pas de failles, c'est l'outil parfait car il est simple à utiliser, et assez complet.
