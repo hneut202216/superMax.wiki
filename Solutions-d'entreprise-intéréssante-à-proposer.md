@@ -1,3 +1,45 @@
+# Qu'est-ce que LinPeas ?
+
+**LinPeas** c'est le détective privé sur les systèmes Linux. Si on veut savoir les failles de sécurité cachés sur une machine Linux, LinPeas est l'outil parfait pour ça. C'est un script qui s'exécute et qui donne un rapport détaillé de tout ce qui pourrait être utilisé pour obtenir des privilèges élevés.
+
+## Comment ça marche ?
+
+On télécharge le script LinPeas depuis le [github](https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS) officiel , on le lance sur la machine, et le tour est joué. Il va scanner le système et sortir ules infos utiles, comme :
+
+- **Configurations foireuses** : Les trucs mal configurés qui pourraient permettre à quelqu'un de rentrer dans ton système.
+- **Droits d'accès** : Qui a accès à quoi sur le système, et s'il y a des accès trop permissifs.
+- **Versions de logiciels** : Il dit si on utilise des versions de logiciels connues pour avoir des failles de sécurité.
+- **Services en cours d'exécution** : Tout ce qui tourne sur la machine et qui pourrait être exploité.
+- **Infos sensibles** : Les fichiers avec des infos sensibles, comme des clés SSH, des mots de passe stockés en clair, etc.
+
+## Pourquoi l'utiliser ?
+
+LinPeas est utile pour les administrateurs système, les pentesteurs, pour s'assurer que leur système est sécurisé. C'est rapide, efficace, et il donne une vision claire de ce qui se passe sur la machine. Tous ces avantages peuvent tout autant être utile pour une entreprise qu'un individu
+
+## Comment l'utiliser ?
+
+1. **Télécharger LinPeas** :
+   ```bash
+   curl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh -o linpeas.sh
+   ```
+
+2. **Lui donner le droit d'être exécuter ** :
+   ```bash
+   chmod +x linpeas.sh
+   ```
+
+3. **Lancer le script** :
+   ```bash
+   ./linpeas.sh
+   ```
+
+4. **Analyse les résultats** :
+   LinPeas va générer un rapport dans le terminal. On pourra lire et analyser ce rapport à notre aise.
+
+## Conclusion
+
+LinPeas c'est un script utiliser pour énumérer les vulnérabilités d'une machine Linux. Si on veut savoir ce qui se passe sur la machine et s'assurer qu'il n'y ait pas de failles, c'est l'outil parfait car il est simple à utiliser, et assez complet.
+
 # enum4Linux
 
 De nos jours je pense qu'smb est souvent utilisé en entreprise pour partager des dossiers en communs afin de collaborer sur divers projets. Il est important de protéger ces services, car comme tous en IT si quelque chose est mal configuré, il peut servir de vecteur d'attaque.
