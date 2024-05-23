@@ -1,3 +1,26 @@
+## Script de Monitoring : 
+
+Pour le script monitoring des VPS nous avons utiliser Python et Flask.
+
+Tout d'abord nous avons reçu un Json de tout les IP des VPS des TI. Nous avons testé les vps sur différents point , si ils sont réactif , les port ouvert , le DNS , le HTTP de www de chaque groupe et le HTTPS.
+
+Pour ce faire nous avons exécuté différentes commandes dans notre python , tel que ping ,nmap , dig et curl  
+
+### Commande utilisé 
+
+* ping -W 1 <ip>
+* nmap --host-timeout 1s -p 80,8080,443,53 <ip>
+* dig +short +timeout=1 ns.<groupe>.ephec-ti.be
+* curl -s -I -w "%{http_code}\n"  http(s)://www.<groupe>.ephec-ti.be
+
+
+Pour chaque commande nous avons mis un timeout de 1 seconde pour éviter que le site ne prenne trop de temps a charger.
+nous avons utiliser les commande les plus adapté pour ne récupéré que le nécessaire dont nous avons besoin pour le monitoring.
+
+<img width="926" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/b192318d-7b07-4195-ba76-65aaf4aa1319">
+
+
+ 
 ## Monitoring des serveurs avec Nginx Amplify, cAdvisor, Prometheus et Grafana
 
 ### Nginx Amplify
