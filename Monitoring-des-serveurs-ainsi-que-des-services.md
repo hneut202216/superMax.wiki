@@ -62,7 +62,9 @@ API_KEY='votre apikey' sh ./install.sh
 
 cAdvisor (Container Advisor) est un outil open-source pour le monitoring des conteneurs. Il collecte, agrège, traite et exporte les informations relatives aux conteneurs.
 
-Vous pouvez accéder à notre page cAdvisor sur le vps avec ce lien : http://54.37.15.208:9323/containers/
+Vous pouvez accéder à notre page cAdvisor sur le vps avec ce lien : http://54.37.15.208:9323/containers/docker
+
+Et celui ci pour les métriques de iziplan_app : [iziplan_app](http://54.37.15.208:9323/containers/docker/7c594bc7c4b5d45dcfc969e7422b6ed460b8887a85b7977fa03ab568fe12230d)
 
 ### Prometheus
 
