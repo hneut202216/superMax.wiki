@@ -54,15 +54,22 @@ API_KEY='votre apikey' sh ./install.sh
    kill -HUP `cat /var/run/nginx.pid`
    ```
 
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-23%20a%CC%80%2015.14.56.png)
 
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-23%20a%CC%80%2015.14.47.png)
 
 ### cAdvisor
 
 cAdvisor (Container Advisor) est un outil open-source pour le monitoring des conteneurs. Il collecte, agrège, traite et exporte les informations relatives aux conteneurs.
 
+Vous pouvez accéder à notre page cAdvisor sur le vps avec ce lien : http://54.37.15.208:9323/containers/
+
 ### Prometheus
 
 Prometheus c'est un système de surveillance et de gestion des alertes open-source, optimisé pour le monitoring des services conteneurisés.
+
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2019.20.00.png)
+
 
 Voici le fichier de configuration qu'on a utilisé pour prometheus:
 
@@ -86,6 +93,11 @@ scrape_configs:
 ### Grafana
 
 Grafana est une plateforme d'analytique open-source qui permet de visualiser des métriques via des tableaux de bord personnalisables.
+
+http://54.37.15.208:9091/d/adm3gdqd9a77kd/prometheus?orgId=1&from=now-5m&to=now&editPanel=1
+
+Pour l'instant on a fait un query qui ramène toute les métriques en rapport avec iziplan_app qui est notre service principal déployé sur le vps.
+
 
 
 ### Assemblage des 3 dans un docker-compose
@@ -124,4 +136,8 @@ services:
 
 volumes:
   grafana-storage:
+
+Voici une image des métriques docker renvoyées sous leur forme en json:
+
+![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-18%20a%CC%80%2019.20.12.png)
 
