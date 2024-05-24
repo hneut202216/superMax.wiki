@@ -55,4 +55,4 @@ Notre service cloud à bien été déployé grâce à terraform !
 
 #DEVOPS-4 : 
 
-Docker swarm a été fait sur le vps de WEILLI
+Docker swarm a été fait sur le vps de WEILI
