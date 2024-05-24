@@ -1,3 +1,5 @@
+Le tout à été déployé sur le VPS de Vleminckx Sébastien
+
 #DEVOPS-1 : 
 Deploiement sur le vps d'un script bash pour automatiser le déploiement d'un service réseau
 ![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/0242640c-adbd-40b4-95f5-3a25399faf35)
