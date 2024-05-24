@@ -17,7 +17,7 @@ Deploiement sur le vps d'un script bash pour automatiser le déploiement d'un se
 
 2. Création du fichier de configuration nécessaire pour provisionner une instance sur un serveur cloud
 
-![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/29552c57-4ce8-44c4-a177-76733525e816)
+![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/b8a7404f-0ed3-4609-9d36-d74b9471a87a)
 
 Attention, il faut spécifier le bon AMI, nous pouvons retrouver les AMIs disponible publiquement sur ce lien : 
 
