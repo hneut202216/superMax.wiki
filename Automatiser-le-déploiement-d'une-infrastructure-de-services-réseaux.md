@@ -1,8 +1,27 @@
 Le tout à été déployé sur le VPS de Vleminckx Sébastien
 
 #DEVOPS-1 : 
-Deploiement sur le vps d'un script bash pour automatiser le déploiement d'un service réseau
-![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/0242640c-adbd-40b4-95f5-3a25399faf35)
+Pour commencer, nous avons crée un script .sh
+
+
+![Sans titreafa](https://github.com/hneut202216/superMax/assets/149938750/fe1a053d-ad13-4090-a7b6-92fb3faa93e8)
+
+
+la commande `./deploy_apache.sh `permet le deploiement sur le vps d'un script bash pour automatiser le déploiement d'un service réseau 
+Nous faisons attention à bien mettre à jour le système avant de le déployer pour éviter les problèmes
+
+Après avoir installer nginx, nous lancons et activons nginx grâce à la commande `systemctl start` et `systemctl enable`
+
+Ensuite, Nous autorisons dans le pare-feu préalablement installé sur le vps (ufw) le trafic de nginx
+
+Enfin, nous vérifions le status pour être sur que le serveur soit bien lancé.
+
+Voici une image du résultat après le lancement de celui-ci : 
+
+![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/d1eb561a-c3b8-4ec3-8f67-cad4966eeb9b)
+
+Nous pouvons facilement observer que le serveur s'est correctement lancé automatiquement
+
 
 #DEVOPS-2 : 
 1. Qu'est ce que terraform ?
@@ -14,13 +33,13 @@ Terraform opte pour la façon de faire dite déclarative. On déclare donc dans 
 
 2. Installation de terraform
 
-`sudo apt install wget unzip -y`
+`sudo apt install wget unzip -y` intalle unzip qui permettra par la suite d'unzipper le fichier terraform
 
-`wget https://releases.hashicorp.com/terraform/1.0.9/terraform_1.0.9_linux_amd64.zip`
+`wget https://releases.hashicorp.com/terraform/1.0.9/terraform_1.0.9_linux_amd64.zip` Nous allons rechercher le fichier terraform sur le web en format zip
 
-`unzip terraform_1.0.9_linux_amd64.zip`
+`unzip terraform_1.0.9_linux_amd64.zip` Nous unzippons le fichier
 
-`sudo mv terraform /usr/local/bin/`
+`sudo mv terraform /usr/local/bin/` Nous déplacons ensuite le fichier terraform dans /usr/local/bin ce qui permet de rendre l'exécutable accessible globalement ainsi que pour mieux gérer les droits d'accès privilégiés
 
 3. Création du fichier de configuration nécessaire pour provisionner une instance sur un serveur cloud
 
@@ -74,7 +93,17 @@ Nous ne mettrons dans le cadre de cet exemple pas en place un inventaire.
 
 4. Lancement de la configuration mise dans le playbook grâce à Ansible : 
 
-`ansible-playbook playbook.yml`
+`ansible-playbook playbook.yml --ask-become-pass`
+
+![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/6650b223-ec21-4ec1-8dfe-9af1f7d019ab)
+
+Nous pouvons observer sur cette image différentes couleur. En effet, ansible fonctionne d'une certaine manière, lors du passage du script, si la fonctionnalité est deja implémentée, ansible ne fera rien et passera simplement à la suite (affichera donc en vert l'état), si Ansible modifie alors quelques chose dans la fonctionnalité qu'il parcourt, alors il affichera en orange pour signaler le changement.
+
+Nous pouvons vérifier le résultat en faisons simplement `curl localhost` 
+
+Effectivement pour la démonstration, nous avons déployer apache2 en localhost donc nous n'avons pas accès directement en ligne .
+Voici une image du résultat : 
+
 
 #DEVOPS-4 : 
 
