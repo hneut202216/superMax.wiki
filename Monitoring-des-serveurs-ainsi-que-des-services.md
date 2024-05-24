@@ -19,7 +19,8 @@ nous avons utiliser les commande les plus adapté pour ne récupéré que le né
 
 <img width="926" alt="image" src="https://github.com/hneut202216/superMax/assets/147071100/b192318d-7b07-4195-ba76-65aaf4aa1319">
 
-
+liens vers le code :  
+https://github.com/hneut202216/superMax/tree/master/monit1
  
 ## Monitoring des serveurs avec Nginx Amplify, cAdvisor, Prometheus et Grafana
 
