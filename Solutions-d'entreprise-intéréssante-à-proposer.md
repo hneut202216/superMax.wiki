@@ -82,7 +82,7 @@ L'option `-a` indique à enum4linux de réaliser toutes les étapes d'énumérat
 Liste des usernames des users qui peuvent se connecter au service:
 ![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-20%20a%CC%80%2021.16.09.png)
 
-Liste des noms de certains shares(je rappelle qu'ils ne devraient pas être visible):
+Liste des noms de certains shares ainsi que les workgroups(je rappelle qu'ils ne devraient pas être visible):
 ![](https://github.com/hneut202216/superMax/blob/master/Capture%20d%E2%80%99e%CC%81cran%202024-05-20%20a%CC%80%2021.18.31.png)
 
 En résumé, enum4linux est un outil puissant pour la collecte d'informations sur les réseaux Windows(ou Windows hybride Linux), ce qui facilite l'identification des vulnérabilités potentielles dans le réseau d'une entreprise. 
