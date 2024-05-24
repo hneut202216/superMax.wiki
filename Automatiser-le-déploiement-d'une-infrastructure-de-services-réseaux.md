@@ -5,7 +5,14 @@ Deploiement sur le vps d'un script bash pour automatiser le déploiement d'un se
 ![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/0242640c-adbd-40b4-95f5-3a25399faf35)
 
 #DEVOPS-2 : 
-1. Installation de terraform
+1. Qu'est ce que terraform ?
+
+Terraform est un outil d'infrastructure as code (IaC) qui permet dans des fichiers de configuration structurés de pouvoir manager automatiquement une infrastructure sans action manuelle.
+Terraform opte pour la façon de faire dite déclarative. On déclare donc dans nos fichiers de configs l’état désiré de l'infrastructure et terraform ne va exécuter que le minimum pour arriver à l’état désiré.
+
+![HLD](https://github.com/hneut202216/superMax/assets/149938750/cbf5c574-8b4f-48f8-92f4-0cfea2bb366a)
+
+2. Installation de terraform
 
 `sudo apt install wget unzip -y`
 
@@ -15,20 +22,29 @@ Deploiement sur le vps d'un script bash pour automatiser le déploiement d'un se
 
 `sudo mv terraform /usr/local/bin/`
 
-2. Création du fichier de configuration nécessaire pour provisionner une instance sur un serveur cloud
+3. Création du fichier de configuration nécessaire pour provisionner une instance sur un serveur cloud
 
 ![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/b8a7404f-0ed3-4609-9d36-d74b9471a87a)
 
-Attention, il faut spécifier le bon AMI, nous pouvons retrouver les AMIs disponible publiquement sur ce lien : 
+* Provider permet de spécifier vers quelle société de cloud nous nous dirigons
+* La région spécifie la région en lien avec l'AMI du cloud
+* L'AMI représente l'image que le provider va utiliser 
 
-https://eu-north-1.console.aws.amazon.com/ec2/home?region=eu-north-1#Images:visibility=public-images
+      Attention, il faut spécifier le bon AMI, nous pouvons retrouver les AMIs disponible publiquement sur ce lien : 
 
-3. Ajout des credentials du compte AWS au vps
+      https://eu-north-1.console.aws.amazon.com/ec2/home?region=eu-north-1#Images:visibility=public-images
+* L'instance type permet de spécifier une instance de modèle avec certaines performances. 
+
+      Ici, T3.micro est une instance qui offre un équilibre entre les ressources de calcul, de mémoire et de réseau.
+
+* Le tag permet de spécifier le nom de notre image (AMI)
+
+4. Ajout des credentials du compte AWS au vps
 
 `export AWS_ACCESS_KEY_ID="..."`
 `export AWS_SECRET_ACCESS_KEY="..."`
 
-4. Lancemement de terraform 
+5. Lancemement de terraform 
 
 `terraform init`
 `terraform apply`
@@ -39,17 +55,24 @@ Notre service cloud à bien été déployé grâce à terraform !
 ![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/85b22321-446b-4102-a4a0-bb4f517e6838)
 
 #DEVOPS-3 : 
+1. Ansible c'est quoi ? 
+Ansible est une plateforme de gestion de la configuration qui automatise le stockage, les serveurs et la mise en réseau. Les tâches manuelles complexes deviennent reproductibles et sont moins vulnérables aux erreurs.
+Dans le cadre de notre exemple d'utilisation d'Ansible dans le vps, nous allons simplement mettre en place un service apache2 tout en s'assurant que le service NGINX crée préalablement avec le script en devops 1 soit bien fermé 
 
-1. Installation de ansible : 
+![schema_methodePlaybook](https://github.com/hneut202216/superMax/assets/149938750/be84a470-1e17-4fca-8386-6f0b58add7dc)
+
+Nous ne mettrons dans le cadre de cet exemple pas en place un inventaire.
+
+2. Installation de ansible : 
 
 `sudo apt install ansible -y`
 
-2. Configuration d'un fichier playbook pour le vps 
+3. Configuration d'un fichier playbook pour le vps 
 
 ![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/c4016077-658b-4697-8abc-a769faaf43aa)
 
 
-3. Lancement de la configuration mise dans le playbook grâce à Ansible : 
+4. Lancement de la configuration mise dans le playbook grâce à Ansible : 
 
 `ansible-playbook playbook.yml`
 
