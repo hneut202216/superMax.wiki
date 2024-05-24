@@ -1,6 +1,6 @@
 # Lien vers les compétences concernées
 
-## Monit 2-3 et valid 2
+## Monit 1-2-3 et valid 2
 [monitoring](https://github.com/hneut202216/superMax/wiki/Monitoring-des-serveurs-ainsi-que-des-services)
 
 ## Conf 3-1
