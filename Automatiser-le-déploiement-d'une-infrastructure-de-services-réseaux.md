@@ -90,6 +90,13 @@ Nous ne mettrons dans le cadre de cet exemple pas en place un inventaire.
 
 ![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/c4016077-658b-4697-8abc-a769faaf43aa)
 
+* `- hosts: localhost` définit les hôtes sur lesquels les tâches doivent être exécutées
+* `become: yes` indique que les tâches doivent être exécutées avec des privilèges élevés (root)
+* `tasks:` permet de lancer la liste des tâches qui seront exécutés
+* `service:` Permet d'utiliser le module service pour gérer directement le service
+* `state:` Permet de définir dans quel état nous souhaitons avoir le(s) service(s)
+* `register: apache2_status` permet d'enregistrer la variable apache2_status pour l'utiliser par la suite et l'afficher
+* `debug:` permet simplement d'afficher des informations
 
 4. Lancement de la configuration mise dans le playbook grâce à Ansible : 
 
@@ -104,6 +111,7 @@ Nous pouvons vérifier le résultat en faisons simplement `curl localhost`
 Effectivement pour la démonstration, nous avons déployer apache2 en localhost donc nous n'avons pas accès directement en ligne .
 Voici une image du résultat : 
 
+![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/ff798cf4-b5e5-40e2-9c92-1dc4b3b59b45)
 
 #DEVOPS-4 : 
 
