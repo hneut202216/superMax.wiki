@@ -44,7 +44,8 @@ Notre service cloud à bien été déployé grâce à terraform !
 
 2. Configuration d'un fichier playbook pour le vps 
 
-![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/1d8aa3de-0404-4003-95a9-fb44ae6c5c46)
+![Sans titre](https://github.com/hneut202216/superMax/assets/149938750/c4016077-658b-4697-8abc-a769faaf43aa)
+
 
 3. Lancement de la configuration mise dans le playbook grâce à Ansible : 
 
